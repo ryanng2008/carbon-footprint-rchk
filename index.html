@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RCHK Carbon Footprint</title>
+    <link href="./output.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-b from-[#C7bb3a] via-[#C9c957] to-[#4b5601] min-h-screen">
+    <div class="min-h-screen flex flex-col gap-12 my-12">
+        <div class="mx-auto">
+            <h1 class="text-white font-bold text-3xl text-center">carbon footprint leaderboard.</h1>
+        </div>
+
+        <!-- Leaderboard: two lists side by side -->
+        <div class="flex flex-col gap-12 px-16">
+            <div>
+                <h2 class="text-white font-semibold text-xl mb-4 text-center">🌱 lowest footprints</h2>
+                <div id="leaderboard-low" class="flex flex-col gap-4">
+                    <p class="text-white text-center font-extralight">Loading...</p>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-white font-semibold text-xl mb-4 text-center">🔥 highest footprints</h2>
+                <div id="leaderboard-high" class="flex flex-col gap-4">
+                    <p class="text-white text-center font-extralight">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-5 w-full bg-[#242424] py-8 px-12 text-white fixed bottom-0 left-0">
+            <div class="col-span-4">
+                <h2 class="font-semibold text-lg">Scan this QR code to see your carbon footprint.</h2>
+                <p>Take 3 minutes to see if you can win a prize!</p>
+            </div>
+            <div class="flex justify-end">
+                <div class="w-16 h-16 bg-white"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="file.js"></script>
+</body>
+</html>

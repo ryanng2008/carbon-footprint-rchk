@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RCHK Carbon Footprint</title>
+    <link href="../output.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-b from-[#C7bb3a] via-[#C9c957] to-[#4b5601] min-h-screen">
+    <div class="min-h-screen flex flex-col gap-12 my-12 mx-12 text-white">
+        <div class="mx-auto">
+            <h1 class="font-bold text-3xl text-center">carbon footprint leaderboard.</h1>
+        </div>
+        <form id="footprint-form" class="flex flex-col gap-12">
+        <!-- Name -->
+        <div class="flex flex-col gap-1">
+            <h2 class="font-semibold text-lg">Name</h2>
+            <input type="text" name="name" placeholder="Enter your name" required class="bg-transparent border-b border-white placeholder-white/60 text-white font-extralight focus:outline-none pb-1 w-full">
+        </div>
+        <!-- 1. Transportation to school -->
+        <div class="flex flex-col gap-1">
+            <h2 class="font-semibold text-lg">What type of transportation do you usually take to school?</h2>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Walking</span><input type="radio" name="transport" value="walking" class="h-4 w-4" required></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Cycling</span><input type="radio" name="transport" value="cycling" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Bus</span><input type="radio" name="transport" value="bus" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">MTR</span><input type="radio" name="transport" value="bus" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Taxi</span><input type="radio" name="transport" value="taxi" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Private car</span><input type="radio" name="transport" value="car" class="h-4 w-4"></label>
+        </div>
+        <!-- 2. Air conditioning -->
+        <div class="flex flex-col gap-1">
+            <h2 class="font-semibold text-lg">How often do you use air conditioning at home?</h2>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Never</span><input type="radio" name="ac" value="never" class="h-4 w-4" required></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Occasionally</span><input type="radio" name="ac" value="occasionally" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Often</span><input type="radio" name="ac" value="often" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Everyday</span><input type="radio" name="ac" value="always" class="h-4 w-4"></label>
+        </div>
+        <!-- 3. Leftover food -->
+        <div class="flex flex-col gap-1">
+            <h2 class="font-semibold text-lg">How often do you throw away leftover food?</h2>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Never</span><input type="radio" name="leftover_food" value="never" class="h-4 w-4" required></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Rarely</span><input type="radio" name="leftover_food" value="rarely" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Sometimes</span><input type="radio" name="leftover_food" value="sometimes" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Often</span><input type="radio" name="leftover_food" value="often" class="h-4 w-4"></label>
+        </div>
+        <!-- 4. Recycling -->
+        <div class="flex flex-col gap-1">
+            <h2 class="font-semibold text-lg">How often do you recycle your waste?</h2>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Always</span><input type="radio" name="recycle" value="always" class="h-4 w-4" required></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Often</span><input type="radio" name="recycle" value="often" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Sometimes</span><input type="radio" name="recycle" value="sometimes" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Never</span><input type="radio" name="recycle" value="never" class="h-4 w-4"></label>
+        </div>
+        <!-- 5. Shower length -->
+        <div class="flex flex-col gap-1">
+            <h2 class="font-semibold text-lg">How long do you shower for?</h2>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">&lt;5 minutes</span><input type="radio" name="shower" value="under_5" class="h-4 w-4" required></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">5-10 minutes</span><input type="radio" name="shower" value="5_10" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">&gt;10 minutes</span><input type="radio" name="shower" value="over_10" class="h-4 w-4"></label>
+        </div>
+        <!-- 6. Technology daily -->
+        <div class="flex flex-col gap-1">
+            <h2 class="font-semibold text-lg">How long do you spend on technology daily?</h2>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">&lt;2 hours</span><input type="radio" name="tech" value="under_2" class="h-4 w-4" required></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">2-4 hours</span><input type="radio" name="tech" value="2_4" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">4-6 hours</span><input type="radio" name="tech" value="4_6" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">6-8 hours</span><input type="radio" name="tech" value="6_8" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">&gt;8 hours</span><input type="radio" name="tech" value="over_8" class="h-4 w-4"></label>
+        </div>
+        <!-- 7. Single-use plastic cutlery -->
+        <div class="flex flex-col gap-1">
+            <h2 class="font-semibold text-lg">How often do you use single-use plastic cutlery?</h2>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Never</span><input type="radio" name="plastic_cutlery" value="never" class="h-4 w-4" required></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Occasionally</span><input type="radio" name="plastic_cutlery" value="occasionally" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Often</span><input type="radio" name="plastic_cutlery" value="often" class="h-4 w-4"></label>
+        </div>
+        <!-- 8. Reusable bottle/container -->
+        <div class="flex flex-col gap-1">
+            <h2 class="font-semibold text-lg">How often do you use a reusable bottle or food container?</h2>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Never</span><input type="radio" name="reusable" value="never" class="h-4 w-4" required></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Occasionally</span><input type="radio" name="reusable" value="occasionally" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">Often</span><input type="radio" name="reusable" value="often" class="h-4 w-4"></label>
+        </div>
+        <!-- 9. Airplane travel -->
+        <div class="flex flex-col gap-1">
+            <h2 class="font-semibold text-lg">How many times do you travel by airplane per year?</h2>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">0</span><input type="radio" name="airplane" value="0" class="h-4 w-4" required></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">1</span><input type="radio" name="airplane" value="1" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">2-3</span><input type="radio" name="airplane" value="2_3" class="h-4 w-4"></label>
+            <label class="flex flex-row justify-between cursor-pointer"><span class="font-extralight">&gt;4</span><input type="radio" name="airplane" value="over_4" class="h-4 w-4"></label>
+        </div>
+        <!-- Submit -->
+        <button type="submit" class="bg-white text-[#4b5601] font-semibold py-3 rounded-xl hover:bg-white/90 transition-colors mb-12">
+            Submit
+        </button>
+        </form>
+
+        <!-- Result -->
+        <div id="result" class="hidden flex-col items-center gap-4 pb-12 text-center">
+            <p class="text-xl font-extralight">Your estimated annual carbon footprint is</p>
+            <div class="flex flex-row gap-2 items-end">
+                <p id="result-value" class="text-5xl font-bold"></p>
+                <p class="text-xl font-extralight">kg CO₂e</p>
+            </div>
+            
+            <p id="result-name" class="text-lg font-extralight mt-2"></p>
+            <p id="result-percentile" class="hidden text-base font-extralight opacity-80 mt-1">You emit less carbon than <span id="result-percentile-value" class="font-bold"></span> of people at Renaissance College.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../file.js"></script>
+</body>
+</html>
