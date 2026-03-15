@@ -87,16 +87,16 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     el.innerHTML = entries.map((entry, i) => `
-      <div class="flex flex-row">
-        <div class="RANKING w-1/6 mx-auto my-auto text-center">
+      <div class="grid grid-cols-7 items-center">
+        <div class="col-span-2 flex justify-center">
           <div class="${rankStyles[i]} drop-shadow-xl rounded-full h-16 w-16 flex justify-center items-center text-white">
             <p class="font-bold text-2xl">#${i + 1}</p>
           </div>
         </div>
-        <div class="NAME w-1/2 text-center text-white text-2xl my-auto flex justify-center">
+        <div class="col-span-3 text-center text-white text-2xl">
           ${entry.name}
         </div>
-        <div class="FOOTPRINT my-auto w-1/3 mx-auto text-center text-2xl text-white">
+        <div class="col-span-2 text-center text-white text-2xl">
           ${entry.footprint.toLocaleString()} kg
         </div>
       </div>
