@@ -57,6 +57,18 @@ const scores = {
   },
 };
 
+const BAD_WORDS = [
+  "fuck", "shit", "ass", "bitch", "cunt", "dick", "cock", "pussy", "bastard",
+  "nigger", "nigga", "faggot", "fag", "retard", "whore", "slut", "piss",
+  "damn", "crap", "bollocks", "wank", "twat", "arse", "prick", "tosser",
+  "motherfucker", "asshole", "arsehole", "dumbass", "jackass", "dipshit",
+];
+
+function containsBadWord(text) {
+  const lower = text.toLowerCase().replace(/[^a-z]/g, "");
+  return BAD_WORDS.some(word => lower.includes(word));
+}
+
 function calculateFootprint(answers) {
   return Object.keys(scores).reduce((total, category) => {
     const answer = answers[category];
@@ -148,6 +160,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const data = Object.fromEntries(new FormData(form).entries());
     const name = data.name.trim() || "Anonymous";
+
+    if (containsBadWord(name)) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit";
+      alert("Please enter an appropriate name.");
+      return;
+    }
+
     const footprint = calculateFootprint(data);
 
     try {
